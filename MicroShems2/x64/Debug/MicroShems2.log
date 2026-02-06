@@ -1,0 +1,10 @@
+﻿  EEPROM_25LC040A.cpp
+  SpiMaster.cpp
+  SPIInterface.cpp
+  main.cpp
+C:\Users\ilyxxxa\Desktop\projects\с++\job_test\MicroShems2\main.cpp(31,38): warning C4101: e: неиспользованная локальная переменная
+C:\Users\ilyxxxa\Desktop\projects\с++\job_test\MicroShems2\main.cpp(127,42): warning C4244: инициализация: преобразование "unsigned long" в "uint16_t", возможна потеря данных
+C:\Users\ilyxxxa\Desktop\projects\с++\job_test\MicroShems2\main.cpp(162,41): warning C4244: =: преобразование "unsigned long" в "uint16_t", возможна потеря данных
+  NOR_W25Q128JV.cpp
+  Создание кода...
+  MicroShems2.vcxproj -> C:\Users\ilyxxxa\Desktop\projects\с++\job_test\MicroShems2\x64\Debug\MicroShems2.exe
