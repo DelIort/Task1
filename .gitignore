@@ -1,6 +1,13 @@
 # Visual Studio files
 .vs/
+Debug/
+Release/
+x64/
+*.userosscache
 *.user
 *.suo
-*.userosscache
-*.sln.docstates
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.slnx
