@@ -1,4 +1,4 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <vector>
 #include <cstdint>
 #include "SPIInterface.cpp"
@@ -9,35 +9,35 @@
 
 /**
  * @enum EEPROM_Commands
- * @brief Команды для EEPROM 25LC040A
- * упрощенный вид (hex)
- * Список команд, согласно официальной документации Microchip для микросхемы 25LC040A.
- * Все команды передаются по интерфейсу SPI.
+ * @brief РљРѕРјР°РЅРґС‹ РґР»СЏ EEPROM 25LC040A
+ * СѓРїСЂРѕС‰РµРЅРЅС‹Р№ РІРёРґ (hex)
+ * РЎРїРёСЃРѕРє РєРѕРјР°РЅРґ, СЃРѕРіР»Р°СЃРЅРѕ РѕС„РёС†РёР°Р»СЊРЅРѕР№ РґРѕРєСѓРјРµРЅС‚Р°С†РёРё Microchip РґР»СЏ РјРёРєСЂРѕСЃС…РµРјС‹ 25LC040A.
+ * Р’СЃРµ РєРѕРјР°РЅРґС‹ РїРµСЂРµРґР°СЋС‚СЃСЏ РїРѕ РёРЅС‚РµСЂС„РµР№СЃСѓ SPI.
  */
 enum EEPROM_Commands {
-    CMD_READ = 0x03,    // Чтение данных из памяти 
-    CMD_WRITE = 0x02,   // Запись данных в память 
-    CMD_READ1 = 0x0A,   // Чтение данных из памяти (большие адреса (бит А8 = 1)) 
-    CMD_WRITE1= 0x0B,   // Запись данных в память (большие адреса) 
-    CMD_WREN = 0x06,    // Разрешение операции записи (Write Enable) 
-    CMD_WRDI = 0x04,    // Запрет операции записи (Write Disable) 
-    CMD_RDSR = 0x05,    // Чтение статус-регистра (Read Status Register) 
-    CMD_WRSR = 0x01     // Запись в статус-регистр (Write Status Register) 
+    CMD_READ = 0x03,    // Р§С‚РµРЅРёРµ РґР°РЅРЅС‹С… РёР· РїР°РјСЏС‚Рё 
+    CMD_WRITE = 0x02,   // Р—Р°РїРёСЃСЊ РґР°РЅРЅС‹С… РІ РїР°РјСЏС‚СЊ 
+    CMD_READ1 = 0x0A,   // Р§С‚РµРЅРёРµ РґР°РЅРЅС‹С… РёР· РїР°РјСЏС‚Рё (Р±РѕР»СЊС€РёРµ Р°РґСЂРµСЃР° (Р±РёС‚ Рђ8 = 1)) 
+    CMD_WRITE1= 0x0B,   // Р—Р°РїРёСЃСЊ РґР°РЅРЅС‹С… РІ РїР°РјСЏС‚СЊ (Р±РѕР»СЊС€РёРµ Р°РґСЂРµСЃР°) 
+    CMD_WREN = 0x06,    // Р Р°Р·СЂРµС€РµРЅРёРµ РѕРїРµСЂР°С†РёРё Р·Р°РїРёСЃРё (Write Enable) 
+    CMD_WRDI = 0x04,    // Р—Р°РїСЂРµС‚ РѕРїРµСЂР°С†РёРё Р·Р°РїРёСЃРё (Write Disable) 
+    CMD_RDSR = 0x05,    // Р§С‚РµРЅРёРµ СЃС‚Р°С‚СѓСЃ-СЂРµРіРёСЃС‚СЂР° (Read Status Register) 
+    CMD_WRSR = 0x01     // Р—Р°РїРёСЃСЊ РІ СЃС‚Р°С‚СѓСЃ-СЂРµРіРёСЃС‚СЂ (Write Status Register) 
 };
 
-// Команды в битовом виде 
+// РљРѕРјР°РЅРґС‹ РІ Р±РёС‚РѕРІРѕРј РІРёРґРµ 
 enum Bit_Command {
     READ = 0b00000011,  // Read data from memory array beginning at selected address
     WRITE = 0b00000010, // Write data to memory array beginning at selected address
-    READ1 = 0b00001011,  // for large addresses (А8 = 1) for documentation
-    WRITE1 = 0b00001010, // for large addresses (А8 = 1) 
+    READ1 = 0b00001011,  // for large addresses (Рђ8 = 1) for documentation
+    WRITE1 = 0b00001010, // for large addresses (Рђ8 = 1) 
     WRDI = 0b00000100,  // Reset the write enable latch(disable write operations)
     WREN = 0b00000110,  // Set the write enable latch(enable write operations)
     RDSR = 0b00000101,  // Read STATUS register
     WRSR = 0b00000001  // Write STATUS register
 };
 
-// Задержка в НАНОсекундах после каждого действия
+// Р—Р°РґРµСЂР¶РєР° РІ РќРђРќРћСЃРµРєСѓРЅРґР°С… РїРѕСЃР»Рµ РєР°Р¶РґРѕРіРѕ РґРµР№СЃС‚РІРёСЏ
 enum EEPROM_Commands_Delay {
     CMD_READ_Delay = 0,    
     CMD_WRITE_Delay = 5,   
@@ -49,39 +49,39 @@ enum EEPROM_Commands_Delay {
 
 /**
  * @class EEPROM_25LC040A
- * @brief Класс эмулирует поведение микросхемы EEPROM 25LC040A от Microchip
- * с последовательным интерфейсом SPI.
- * Микросхема имеет объем памяти 512 байт (4096 бит).
+ * @brief РљР»Р°СЃСЃ СЌРјСѓР»РёСЂСѓРµС‚ РїРѕРІРµРґРµРЅРёРµ РјРёРєСЂРѕСЃС…РµРјС‹ EEPROM 25LC040A РѕС‚ Microchip
+ * СЃ РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅС‹Рј РёРЅС‚РµСЂС„РµР№СЃРѕРј SPI.
+ * РњРёРєСЂРѕСЃС…РµРјР° РёРјРµРµС‚ РѕР±СЉРµРј РїР°РјСЏС‚Рё 512 Р±Р°Р№С‚ (4096 Р±РёС‚).
  */
 class EEPROM_25LC040A : public SPIInterface {
 
 public:
-    uint32_t clockFrequency; // Тактовая частота SPI интерфейса
-    uint8_t spiMode;         // Режим работы SPI [0-3] 
-    bool chipSelected;       // Флаг выбора микросхемы (Chip Select) 
-    bool busy;               // Флаг занятости микросхемы 
-    bool writeEnabled;       // Флаг разрешения записи 
-    uint8_t statusRegister;  // Статус-регистр микросхемы 
-    std::vector<uint8_t> memory; // Список, представляющий память EEPROM
-    size_t memorySize;       // Размер памяти в байтах
+    uint32_t clockFrequency; // РўР°РєС‚РѕРІР°СЏ С‡Р°СЃС‚РѕС‚Р° SPI РёРЅС‚РµСЂС„РµР№СЃР°
+    uint8_t spiMode;         // Р РµР¶РёРј СЂР°Р±РѕС‚С‹ SPI [0-3] 
+    bool chipSelected;       // Р¤Р»Р°Рі РІС‹Р±РѕСЂР° РјРёРєСЂРѕСЃС…РµРјС‹ (Chip Select) 
+    bool busy;               // Р¤Р»Р°Рі Р·Р°РЅСЏС‚РѕСЃС‚Рё РјРёРєСЂРѕСЃС…РµРјС‹ 
+    bool writeEnabled;       // Р¤Р»Р°Рі СЂР°Р·СЂРµС€РµРЅРёСЏ Р·Р°РїРёСЃРё 
+    uint8_t statusRegister;  // РЎС‚Р°С‚СѓСЃ-СЂРµРіРёСЃС‚СЂ РјРёРєСЂРѕСЃС…РµРјС‹ 
+    std::vector<uint8_t> memory; // РЎРїРёСЃРѕРє, РїСЂРµРґСЃС‚Р°РІР»СЏСЋС‰РёР№ РїР°РјСЏС‚СЊ EEPROM
+    size_t memorySize;       // Р Р°Р·РјРµСЂ РїР°РјСЏС‚Рё РІ Р±Р°Р№С‚Р°С…
     /**
-     * @brief Конструктор класса EEPROM_25LC040A
-     * @param size Размер памяти в байтах (по умолчанию 512 байт)
-     * Инициализирует память EEPROM состоянием 0xFF (стертое состояние).
-     * каждый байт имеет адрес.
+     * @brief РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєР»Р°СЃСЃР° EEPROM_25LC040A
+     * @param size Р Р°Р·РјРµСЂ РїР°РјСЏС‚Рё РІ Р±Р°Р№С‚Р°С… (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ 512 Р±Р°Р№С‚)
+     * РРЅРёС†РёР°Р»РёР·РёСЂСѓРµС‚ РїР°РјСЏС‚СЊ EEPROM СЃРѕСЃС‚РѕСЏРЅРёРµРј 0xFF (СЃС‚РµСЂС‚РѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ).
+     * РєР°Р¶РґС‹Р№ Р±Р°Р№С‚ РёРјРµРµС‚ Р°РґСЂРµСЃ.
      */
     EEPROM_25LC040A(size_t size = 512): clockFrequency(0), spiMode(0), chipSelected(false), busy(false),
         writeEnabled(false), statusRegister(0x00), memorySize(size) {
-        // инициализация памяти
-        memory.resize(memorySize, 0xFF); // Обнуленное состояние = 0xFF
+        // РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РїР°РјСЏС‚Рё
+        memory.resize(memorySize, 0xFF); // РћР±РЅСѓР»РµРЅРЅРѕРµ СЃРѕСЃС‚РѕСЏРЅРёРµ = 0xFF
         std::cout << "[EEPROM] Memory initialized: " << memorySize << " bytes" << std::endl;
     }
 
     /**
-     * @brief Инициализация EEPROM
-     * @param freq Тактовая частота SPI интерфейса
-     * @param mode Режим SPI (по умолчанию 0)
-     * Устанавливает параметры работы SPI интерфейса для микросхемы.
+     * @brief РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ EEPROM
+     * @param freq РўР°РєС‚РѕРІР°СЏ С‡Р°СЃС‚РѕС‚Р° SPI РёРЅС‚РµСЂС„РµР№СЃР°
+     * @param mode Р РµР¶РёРј SPI (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ 0)
+     * РЈСЃС‚Р°РЅР°РІР»РёРІР°РµС‚ РїР°СЂР°РјРµС‚СЂС‹ СЂР°Р±РѕС‚С‹ SPI РёРЅС‚РµСЂС„РµР№СЃР° РґР»СЏ РјРёРєСЂРѕСЃС…РµРјС‹.
      */
     void init(uint32_t freq, uint8_t mode = 0) override {
         clockFrequency = freq;
@@ -90,34 +90,34 @@ public:
     }
 
     /**
-     * @brief Основной метод передачи данных по SPI
-     * @param data Список данных для передачи
-     * @return Список данных, полученных от микросхемы
-     * Обрабатывает команды SPI и выполняет соответствующие операции:
-     * - Чтение данных (CMD_READ)
-     * - Запись данных (CMD_WRITE)
-     * - Управление разрешением записи (CMD_WREN/CMD_WRDI)
-     * - Чтение/запись статус-регистра (CMD_RDSR/CMD_WRSR)
+     * @brief РћСЃРЅРѕРІРЅРѕР№ РјРµС‚РѕРґ РїРµСЂРµРґР°С‡Рё РґР°РЅРЅС‹С… РїРѕ SPI
+     * @param data РЎРїРёСЃРѕРє РґР°РЅРЅС‹С… РґР»СЏ РїРµСЂРµРґР°С‡Рё
+     * @return РЎРїРёСЃРѕРє РґР°РЅРЅС‹С…, РїРѕР»СѓС‡РµРЅРЅС‹С… РѕС‚ РјРёРєСЂРѕСЃС…РµРјС‹
+     * РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РєРѕРјР°РЅРґС‹ SPI Рё РІС‹РїРѕР»РЅСЏРµС‚ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РёРµ РѕРїРµСЂР°С†РёРё:
+     * - Р§С‚РµРЅРёРµ РґР°РЅРЅС‹С… (CMD_READ)
+     * - Р—Р°РїРёСЃСЊ РґР°РЅРЅС‹С… (CMD_WRITE)
+     * - РЈРїСЂР°РІР»РµРЅРёРµ СЂР°Р·СЂРµС€РµРЅРёРµРј Р·Р°РїРёСЃРё (CMD_WREN/CMD_WRDI)
+     * - Р§С‚РµРЅРёРµ/Р·Р°РїРёСЃСЊ СЃС‚Р°С‚СѓСЃ-СЂРµРіРёСЃС‚СЂР° (CMD_RDSR/CMD_WRSR)
      */
     std::vector<uint8_t> transfer(const std::vector<uint8_t>& data) override {
         if (!chipSelected || data.empty()) {
             return {};
         }
-        // Пока чип занят никакой другой запрос кроме поступившего обработан не будет
+        // РџРѕРєР° С‡РёРї Р·Р°РЅСЏС‚ РЅРёРєР°РєРѕР№ РґСЂСѓРіРѕР№ Р·Р°РїСЂРѕСЃ РєСЂРѕРјРµ РїРѕСЃС‚СѓРїРёРІС€РµРіРѕ РѕР±СЂР°Р±РѕС‚Р°РЅ РЅРµ Р±СѓРґРµС‚
         busy = true;
         std::vector<uint8_t> response;
-        uint8_t command = data[0]; //т.к. команда всегда слудует первой выделяем ее первой из списка
+        uint8_t command = data[0]; //С‚.Рє. РєРѕРјР°РЅРґР° РІСЃРµРіРґР° СЃР»СѓРґСѓРµС‚ РїРµСЂРІРѕР№ РІС‹РґРµР»СЏРµРј РµРµ РїРµСЂРІРѕР№ РёР· СЃРїРёСЃРєР°
         switch (command) {
-            // Прочитать по адресу байт или массив байтов
+            // РџСЂРѕС‡РёС‚Р°С‚СЊ РїРѕ Р°РґСЂРµСЃСѓ Р±Р°Р№С‚ РёР»Рё РјР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ
             case CMD_READ: {
                 // Format: CMD_READ + Address(2 bytes) + data bytes
                 if (data.size() >= 3) {
                     uint16_t address = (static_cast<uint16_t>(data[1]) << 8) | data[2];
-                    // Читает данные, начиная с адреса.
+                    // Р§РёС‚Р°РµС‚ РґР°РЅРЅС‹Рµ, РЅР°С‡РёРЅР°СЏ СЃ Р°РґСЂРµСЃР°.
                     for (size_t i = 3; i < data.size(); i++) {
                         if (address < memorySize) {
                             response.push_back(memory[address]);
-                            address++; //переход к адресу соседней ячейки
+                            address++; //РїРµСЂРµС…РѕРґ Рє Р°РґСЂРµСЃСѓ СЃРѕСЃРµРґРЅРµР№ СЏС‡РµР№РєРё
                         }
                         else {
                             response.push_back(0xFF);
@@ -126,25 +126,25 @@ public:
                 }
                 break;
             }
-            // Записать по адресу байт или массив байтов
+            // Р—Р°РїРёСЃР°С‚СЊ РїРѕ Р°РґСЂРµСЃСѓ Р±Р°Р№С‚ РёР»Рё РјР°СЃСЃРёРІ Р±Р°Р№С‚РѕРІ
             case CMD_WRITE: {
                 // Format: CMD_WRITE + Address(2 bytes) + Data
-                /*    data[0] = 0x02 (команда WRITE)
-                    * data[1] = старший байт адреса (address high byte)
-                    * data[2] = младший байт адреса (address low byte)
-                    * data[3] = первый байт данных для записи
-                    * data[n] = последний байт данных для записи (максимум 16 согласно документации)
+                /*    data[0] = 0x02 (РєРѕРјР°РЅРґР° WRITE)
+                    * data[1] = СЃС‚Р°СЂС€РёР№ Р±Р°Р№С‚ Р°РґСЂРµСЃР° (address high byte)
+                    * data[2] = РјР»Р°РґС€РёР№ Р±Р°Р№С‚ Р°РґСЂРµСЃР° (address low byte)
+                    * data[3] = РїРµСЂРІС‹Р№ Р±Р°Р№С‚ РґР°РЅРЅС‹С… РґР»СЏ Р·Р°РїРёСЃРё
+                    * data[n] = РїРѕСЃР»РµРґРЅРёР№ Р±Р°Р№С‚ РґР°РЅРЅС‹С… РґР»СЏ Р·Р°РїРёСЃРё (РјР°РєСЃРёРјСѓРј 16 СЃРѕРіР»Р°СЃРЅРѕ РґРѕРєСѓРјРµРЅС‚Р°С†РёРё)
                 */
-                if (data.size() >= 4 && writeEnabled) { //16 байт максимум на 1 "страницу"
+                if (data.size() >= 4 && writeEnabled) { //16 Р±Р°Р№С‚ РјР°РєСЃРёРјСѓРј РЅР° 1 "СЃС‚СЂР°РЅРёС†Сѓ"
                     uint16_t address = (static_cast<uint16_t>(data[1]) << 8) | data[2];
-                    //цикл записи пока не кончатся данные
+                    //С†РёРєР» Р·Р°РїРёСЃРё РїРѕРєР° РЅРµ РєРѕРЅС‡Р°С‚СЃСЏ РґР°РЅРЅС‹Рµ
                     for (size_t i = 3; i < data.size(); i++) {
                         if (address < memorySize) {
                             memory[address] = data[i];
                             std::cout << "[EEPROM] Write 0x" << std::hex << std::setw(2)
                                 << (int)data[i] << " to address 0x" << std::setw(4)
                                 << address << std::dec << std::endl;
-                            address++; //генерация адреса для соседней ячейки
+                            address++; //РіРµРЅРµСЂР°С†РёСЏ Р°РґСЂРµСЃР° РґР»СЏ СЃРѕСЃРµРґРЅРµР№ СЏС‡РµР№РєРё
                         }
                     }
                     response.push_back(0x00);
@@ -155,26 +155,26 @@ public:
                 }
                 break;
             }
-            // Разрешить запись
+            // Р Р°Р·СЂРµС€РёС‚СЊ Р·Р°РїРёСЃСЊ
             case CMD_WREN: {
                 writeEnabled = true;
                 std::cout << "[EEPROM] Write enabled" << std::endl;
                 break;
             }
-            // Запретить запись
+            // Р—Р°РїСЂРµС‚РёС‚СЊ Р·Р°РїРёСЃСЊ
             case CMD_WRDI: {
                 writeEnabled = false;
                 std::cout << "[EEPROM] Write disabled" << std::endl;
                 break;
             }
-            // Прочитать биты из статус регистра
+            // РџСЂРѕС‡РёС‚Р°С‚СЊ Р±РёС‚С‹ РёР· СЃС‚Р°С‚СѓСЃ СЂРµРіРёСЃС‚СЂР°
             case CMD_RDSR: {
                 response.push_back(statusRegister);
                 std::cout << "[EEPROM] Status register read: 0x" << std::hex
                     << (int)statusRegister << std::dec << std::endl;
                 break;
             }
-            // Записать биты напрямую в статус регистр
+            // Р—Р°РїРёСЃР°С‚СЊ Р±РёС‚С‹ РЅР°РїСЂСЏРјСѓСЋ РІ СЃС‚Р°С‚СѓСЃ СЂРµРіРёСЃС‚СЂ
             case CMD_WRSR: {
                 if (data.size() >= 2 && writeEnabled) {
                     statusRegister = data[1];
@@ -184,22 +184,22 @@ public:
                 }
                 break;
             }
-            // Ошибка, неизвестная команда
+            // РћС€РёР±РєР°, РЅРµРёР·РІРµСЃС‚РЅР°СЏ РєРѕРјР°РЅРґР°
             default: {
                 std::cout << "[EEPROM] Unknown command: 0x"
                     << std::hex << (int)command << std::dec << std::endl;
                 break;
             }
         }
-        //после отработки устройство не занято и готово принимать новую команду
+        //РїРѕСЃР»Рµ РѕС‚СЂР°Р±РѕС‚РєРё СѓСЃС‚СЂРѕР№СЃС‚РІРѕ РЅРµ Р·Р°РЅСЏС‚Рѕ Рё РіРѕС‚РѕРІРѕ РїСЂРёРЅРёРјР°С‚СЊ РЅРѕРІСѓСЋ РєРѕРјР°РЅРґСѓ
         busy = false;
-        return response; // Ответ идет на Master-устройство
+        return response; // РћС‚РІРµС‚ РёРґРµС‚ РЅР° Master-СѓСЃС‚СЂРѕР№СЃС‚РІРѕ
     }
 
     /**
-     * @brief Управление выводом выбора микросхемы (Chip Select)
-     * @param state Состояние вывода CS (true - активен, false - неактивен)
-     * В реальной микросхеме низкий уровень на выводе CS активирует устройство.
+     * @brief РЈРїСЂР°РІР»РµРЅРёРµ РІС‹РІРѕРґРѕРј РІС‹Р±РѕСЂР° РјРёРєСЂРѕСЃС…РµРјС‹ (Chip Select)
+     * @param state РЎРѕСЃС‚РѕСЏРЅРёРµ РІС‹РІРѕРґР° CS (true - Р°РєС‚РёРІРµРЅ, false - РЅРµР°РєС‚РёРІРµРЅ)
+     * Р’ СЂРµР°Р»СЊРЅРѕР№ РјРёРєСЂРѕСЃС…РµРјРµ РЅРёР·РєРёР№ СѓСЂРѕРІРµРЅСЊ РЅР° РІС‹РІРѕРґРµ CS Р°РєС‚РёРІРёСЂСѓРµС‚ СѓСЃС‚СЂРѕР№СЃС‚РІРѕ.
      */
     void setChipSelect(bool state) override {
         chipSelected = state;
@@ -207,9 +207,9 @@ public:
     }
 
     /**
-     * @brief Проверка состояния занятости микросхемы
-     * @return true если микросхема занята, false если свободна
-     * В реальной EEPROM проверяется бит WIP (Write In Progress) в статус-регистре.
+     * @brief РџСЂРѕРІРµСЂРєР° СЃРѕСЃС‚РѕСЏРЅРёСЏ Р·Р°РЅСЏС‚РѕСЃС‚Рё РјРёРєСЂРѕСЃС…РµРјС‹
+     * @return true РµСЃР»Рё РјРёРєСЂРѕСЃС…РµРјР° Р·Р°РЅСЏС‚Р°, false РµСЃР»Рё СЃРІРѕР±РѕРґРЅР°
+     * Р’ СЂРµР°Р»СЊРЅРѕР№ EEPROM РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ Р±РёС‚ WIP (Write In Progress) РІ СЃС‚Р°С‚СѓСЃ-СЂРµРіРёСЃС‚СЂРµ.
      */
     bool isBusy() const override {
         // In real EEPROM, check WIP flag in status register
@@ -217,12 +217,12 @@ public:
     }
 
     /**
-     * @brief Установка режима работы SPI
-     * @param mode Режим SPI (0-3)
-     * Поддерживаются 2 режима SPI в соответствии с документацией:
+     * @brief РЈСЃС‚Р°РЅРѕРІРєР° СЂРµР¶РёРјР° СЂР°Р±РѕС‚С‹ SPI
+     * @param mode Р РµР¶РёРј SPI (0-3)
+     * РџРѕРґРґРµСЂР¶РёРІР°СЋС‚СЃСЏ 2 СЂРµР¶РёРјР° SPI РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРё СЃ РґРѕРєСѓРјРµРЅС‚Р°С†РёРµР№:
      * - Mode 0: CPOL=0, CPHA=0, CLK idle state = low, data sampled on rising edge and shifted on falling edge
      * - Mode 3: CPOL=1, CPHA=1, CLK idle state = high, data sampled on the rising edge and shifted on the falling edge
-     * Следующие режимы остаются нетронутыми:
+     * РЎР»РµРґСѓСЋС‰РёРµ СЂРµР¶РёРјС‹ РѕСЃС‚Р°СЋС‚СЃСЏ РЅРµС‚СЂРѕРЅСѓС‚С‹РјРё:
      * - Mode 1: CPOL=0, CPHA=1, CLK idle state = low, data sampled on the falling edge and shifted on the rising edge
      * - Mode 2: CPOL=1, CPHA=0, CLK idle state = high, data sampled on the falling edge and shifted on the rising edge
      */
@@ -236,8 +236,8 @@ public:
     }
 
     /**
-     * @brief Получение текущей тактовой частоты SPI
-     * @return Текущая тактовая частота в герцах
+     * @brief РџРѕР»СѓС‡РµРЅРёРµ С‚РµРєСѓС‰РµР№ С‚Р°РєС‚РѕРІРѕР№ С‡Р°СЃС‚РѕС‚С‹ SPI
+     * @return РўРµРєСѓС‰Р°СЏ С‚Р°РєС‚РѕРІР°СЏ С‡Р°СЃС‚РѕС‚Р° РІ РіРµСЂС†Р°С…
      */
     uint32_t getClockFrequency() const override {
         return clockFrequency;
@@ -252,11 +252,11 @@ public:
     }
 
     /**
-     * @brief Вспомогательный метод - дамп памяти
-     * @param start Начальный адрес для дампа (по умолчанию 0)
-     * @param length Количество байт для отображения (по умолчанию 16)
-     * Выводит содержимое памяти в шестнадцатеричном формате.
-     * Полезно для отладки и тестирования работы с памятью.
+     * @brief Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅС‹Р№ РјРµС‚РѕРґ - РґР°РјРї РїР°РјСЏС‚Рё
+     * @param start РќР°С‡Р°Р»СЊРЅС‹Р№ Р°РґСЂРµСЃ РґР»СЏ РґР°РјРїР° (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ 0)
+     * @param length РљРѕР»РёС‡РµСЃС‚РІРѕ Р±Р°Р№С‚ РґР»СЏ РѕС‚РѕР±СЂР°Р¶РµРЅРёСЏ (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ 16)
+     * Р’С‹РІРѕРґРёС‚ СЃРѕРґРµСЂР¶РёРјРѕРµ РїР°РјСЏС‚Рё РІ С€РµСЃС‚РЅР°РґС†Р°С‚РµСЂРёС‡РЅРѕРј С„РѕСЂРјР°С‚Рµ.
+     * РџРѕР»РµР·РЅРѕ РґР»СЏ РѕС‚Р»Р°РґРєРё Рё С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ СЂР°Р±РѕС‚С‹ СЃ РїР°РјСЏС‚СЊСЋ.
      */
     void dumpMemory(uint16_t start = 0, uint16_t length = 16) {
         std::cout << "\n[EEPROM] Memory dump (address 0x"
